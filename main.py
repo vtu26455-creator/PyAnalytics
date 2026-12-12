@@ -1,135 +1,92 @@
+from tracker import Expense, ExpenseTracker
+from storage import load_expenses, save_expense, export_report
 
-import csv
+tracker = ExpenseTracker()
 
-def load_expenses(path):
-    with open(path, 'r', newline='', encoding='utf-8-sig') as file:
-        reader = csv.DictReader(file)
+expenses = load_expenses("expenses.csv")
 
-        expenses = []
-
-        for row in reader:
-            row['amount'] = float(row['amount'])
-            expenses.append(row)
-
-        return expenses
+for expense in expenses:
+    tracker.add_expense(expense)
 
 
-def total_spent(expenses):
-    total = 0
+def add_new_expense():
+    print("\n===== Add New Expense =====")
 
-    for expense in expenses:
-        total = total + expense['amount']
+    date = input("Enter date (YYYY-MM-DD): ").strip()
+    category = input("Enter category: ").strip().title()
+    description = input("Enter description: ").strip()
 
-    return total
+    try:
+        amount = float(input("Enter amount: ").strip())
+
+        if not date or not category or not description or amount <= 0:
+            print("Invalid expense details!")
+            return
+
+        expense = Expense(date, category, description, amount)
+
+        tracker.add_expense(expense)
+        save_expense("expenses.csv", expense)
+
+        print("Expense added successfully!")
+
+    except ValueError:
+        print("Please enter a valid amount!")
 
 
-data = load_expenses('data/expenses.csv')
-
-
-
-def totals_by_category(expenses):
-    category_totals = {}
-
-    for expense in expenses:
-        category = expense['category']
-        amount = expense['amount']
-
-        if category in category_totals:
-            category_totals[category] += amount
-        else:
-            category_totals[category] = amount
-
-    return category_totals
+def show_expenses():
+    print("\n===== All Expenses =====")
+    tracker.show_expenses()
 
 
 
+def search_expenses():
+    keyword = input("Enter description keyword: ").strip()
 
-def biggest_expense(expenses):
-    biggest = expenses[0]
+    if not keyword:
+        print("Please enter a keyword!")
+        return
 
-    for expense in expenses:
-        if expense['amount'] > biggest['amount']:
-            biggest = expense
+    results = tracker.search_expenses(keyword)
 
-    return biggest
+    if results:
+        print("\n===== Search Results =====")
 
+        for expense in results:
+            print(expense)
 
-def show_all_expenses(expenses):
-    print("\n{:<12} {:<12} {:<18} {:>10}".format(
-        "DATE", "CATEGORY", "DESCRIPTION", "AMOUNT"
-    ))
-
-    print("-" * 56)
-
-    for expense in expenses:
-        print("{:<12} {:<12} {:<18} {:>10.2f}".format(
-            expense['date'],
-            expense['category'],
-            expense['description'],
-            expense['amount']
-        ))
+    else:
+        print("No matching expenses found!")
 
 
+def export_expense_report():
+    totals = tracker.category_totals()
+
+    export_report("report.json", totals)
 
 
-def main():
-    expenses = load_expenses('data/expenses.csv')
+while True:
+    print("1. Show Expenses")
+    print("2. Add Expense")
+    print("3. Search Expenses")
+    print("4. Export Report")
+    print("5. Exit")
 
-    while True:
-        print("\n===== PyAnalytics Expense Tracker =====")
-        print("1. Show All Expenses")
-        print("2. Show Category-wise Expenses")
-        print("3. Show Biggest Expense")
-        print("4. Show Total Expenses")
-        print("5. Exit")
+    choice = input("Enter your choice: ")
 
-        choice = input("Enter your choice: ")
+    if choice == "1":
+        show_expenses()
 
-        if choice == '1':
-            show_all_expenses(expenses)
-                
+    elif choice == "2":
+        add_new_expense()
 
-        elif choice == '2':
-            category_totals = totals_by_category(expenses)
+    elif choice == "3":
+        search_expenses()
 
-            print("\nCATEGORY-WISE EXPENSES")
-            print("-" * 35)
-            print("{:<18} {:>12}".format("CATEGORY", "AMOUNT"))
-            print("-" * 35)
-
-            for category, amount in category_totals.items():
-                print("{:<18} ₹{:>11.2f}".format(category, amount))
-
-            print("-" * 35)
+    elif choice == "4":
+        export_expense_report()
 
 
-        elif choice == '3':
-            biggest = biggest_expense(expenses)
-
-
-            print("\nBIGGEST EXPENSE")
-            print("-" * 35)
-            print("Date       :", biggest['date'])
-            print("Category   :", biggest['category'])
-            print("Description:", biggest['description'])
-            print("Amount     : ₹{:.2f}".format(biggest['amount']))
-            print("-" * 35)
-
-        elif choice == '4':
-             total = total_spent(expenses)
-
-             print("\nTOTAL EXPENSES")
-             print("-" * 35)
-             print("Number of Records:", len(expenses))
-             print("Total Amount     : ₹{:.2f}".format(total))
-             print("-" * 35)
-
-        elif choice == '5':
-            print("Thank you for using PyAnalytics!")
-            break
-
-        else:
-            print("Invalid choice! Please try again.")
-
-
-main()
+    elif choice == "5":
+        print("Thank you for using PyAnalytics!")
+        break

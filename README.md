@@ -1,69 +1,75 @@
 # PyAnalytics – Local Automation & Data Processing Hub
 
-## Project Overview
+A Python-based expense tracking application developed as part of my remote Python internship at SkillMe.
 
-PyAnalytics is a beginner-friendly Python project that reads expense data from a CSV file and generates useful expense summaries through a menu-driven command-line application.
+## 🚀 Week 2: Classes, Modules and Clean Data
 
-## Features
+### Features
+- Add and manage daily expenses.
+- Display all recorded expenses.
+- Search expenses using case-insensitive keywords.
+- Clean and validate CSV data.
+- Skip invalid or incomplete CSV records.
+- Generate category-wise expense reports in JSON format.
+- Store expenses permanently in CSV files.
 
-- Load expense records from a CSV file.
-- Convert expense amounts into numeric values.
-- Display all expenses in a formatted table.
-- Calculate total expenses.
-- Calculate category-wise expenses.
-- Identify the biggest expense.
-- Interactive menu with multiple options.
-
-## Technologies Used
-
+### 🛠️ Technologies Used
 - Python
-- CSV module
-- Dictionaries and Lists
-- Functions and Loops
+- Object-Oriented Programming (OOP)
+- CSV Module
+- JSON Module
+- Git & GitHub
 
-## Project Structure
-
+### 📂 Project Structure
 ```text
 PyAnalytics/
-│
 ├── main.py
-├── README.md
-│
-└── data/
-    └── expenses.csv
+├── tracker.py
+├── storage.py
+├── expenses.csv
+├── report.json
+└── README.md
 ```
 
-## How to Run
+### ▶️ How to Run
 
-1. Install Python.
-2. Download or clone this repository.
-3. Open the project folder in VS Code.
-4. Run the following command:
+1. Clone the repository:
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
+2. Navigate to the project folder:
+```bash
+cd PyAnalytics
+```
+
+3. Run the application:
 ```bash
 py main.py
 ```
 
-## CSV Format
+### 📊 Sample JSON Report
+```json
+{
+    "Food": 350.0,
+    "Shopping": 500.0,
+    "Education": 1200.0
+}
+```
 
-The input file `data/expenses.csv` contains these columns:
+### 📚 What I Learned
+- Python classes and objects.
+- Constructors and methods.
+- Modular programming and imports.
+- CSV data processing and validation.
+- Exception handling.
+- JSON report generation.
+- GitHub version control.
 
-- date
-- category
-- description
-- amount
+### 👨‍💻 Internship Progress
+- Week 1: Python Expense Tracker – Completed and Approved.
+- Week 2: Classes, Modules and Clean Data – Development Completed.
 
-## Sample Results
+Developed as part of my Python internship learning journey at SkillMe.
 
-- Total expense records: 15
-- Total expenses: ₹6,980.00
-- Highest expense: ₹1,500.00
-- Highest expense category: Shopping
-
-## Learning Outcomes
-
-Through this project, I practised Python file handling, CSV processing, dictionaries, loops, conditional statements, functions, and formatted terminal output.
-
-## Author
-
-Python Beginner Project – SkillMe Week 1 Assignment
+#Python #PyAnalytics #PythonInternship #LearningByDoing
