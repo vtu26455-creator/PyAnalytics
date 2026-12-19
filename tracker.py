@@ -1,45 +1,51 @@
-class Expense:
-    def __init__(self, date, category, description, amount):
-        self.date = date
-        self.category = category
-        self.description = description
-        self.amount = amount
 
-    def __str__(self):
-        return f"{self.date} | {self.category} | {self.description} | Rs.{self.amount}"
+import db
 
 
 class ExpenseTracker:
+
     def __init__(self):
-        self.expenses = []
+        db.create_table()
 
-    def add_expense(self, expense):
-        self.expenses.append(expense)
+    def add_expense(self, date, category, description, amount):
+        try:
+            amount = float(amount)
 
-    def show_expenses(self):
-        for expense in self.expenses:
-            print(expense)
+            if amount <= 0:
+                raise ValueError("Amount must be greater than zero.")
 
-    
-    def search_expenses(self, keyword):
-        results = []
+            db.add_expense(date, category, description, amount)
+            print("Expense added successfully!")
 
-        for expense in self.expenses:
-            if keyword.lower() in expense.description.lower(): 
-                 results.append(expense)
+        except ValueError as e:
+            print(f"Error: {e}")
 
-        return results
-    
-    def category_totals(self):
-        totals = {}
+    def get_expenses(self):
+        return db.get_all()
 
-        for expense in self.expenses:
-            category = expense.category
+    def show_summary(self, month=None):
+        totals = db.totals_by_category(month)
 
-            if category in totals:
-                totals[category] += expense.amount
-            else:
-                totals[category] = expense.amount
+        if not totals:
+            print("No expenses found.")
+            return
 
-        return totals
+        print("\nExpense Summary")
+        print("----------------------")
 
+        grand_total = 0
+
+        for category, total in totals:
+            print(f"{category}: Rs. {total:.2f}")
+            grand_total += total
+
+        print("----------------------")
+        print(f"Total: Rs. {grand_total:.2f}")
+
+    def import_csv(self, path):
+        try:
+            count = db.import_csv(path)
+            print(f"Successfully imported {count} expenses.")
+
+        except (FileNotFoundError, ValueError, OSError) as e:
+            print(f"Import error: {e}")

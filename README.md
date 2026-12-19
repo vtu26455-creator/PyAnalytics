@@ -1,75 +1,52 @@
-# PyAnalytics – Local Automation & Data Processing Hub
+## Week 3 – SQLite Database and Error Handling
 
-A Python-based expense tracking application developed as part of my remote Python internship at SkillMe.
+### Overview
+In Week 3, PyAnalytics was upgraded from CSV-based storage to an SQLite database using Python's built-in sqlite3 module.
 
-## 🚀 Week 2: Classes, Modules and Clean Data
+### New Features
+- SQLite database integration.
+- Created expenses table.
+- Added INSERT and SELECT SQL operations.
+- Parameterized SQL queries to prevent SQL injection.
+- Category-wise expense summaries using GROUP BY.
+- CSV data import into SQLite.
+- Duplicate expense prevention during CSV import.
+- Monthly expense filtering.
+- Error handling using try-except.
+- Command-line arguments using argparse.
 
-### Features
-- Add and manage daily expenses.
-- Display all recorded expenses.
-- Search expenses using case-insensitive keywords.
-- Clean and validate CSV data.
-- Skip invalid or incomplete CSV records.
-- Generate category-wise expense reports in JSON format.
-- Store expenses permanently in CSV files.
+### Commands
 
-### 🛠️ Technologies Used
+**Display help**
+```bash
+python main.py --help
+```
+
+**Import CSV**
+```bash
+python main.py import expenses.csv
+```
+
+**Display expense summary**
+```bash
+python main.py summary
+```
+
+**Monthly summary**
+```bash
+python main.py summary --month 2025-03
+```
+
+**Add an expense**
+```bash
+python main.py add --date 2025-03-20 --category Food --description Lunch --amount 150
+```
+
+### Technologies Used
 - Python
-- Object-Oriented Programming (OOP)
-- CSV Module
-- JSON Module
-- Git & GitHub
+- SQLite3
+- Argparse
+- CSV
 
-### 📂 Project Structure
-```text
-PyAnalytics/
-├── main.py
-├── tracker.py
-├── storage.py
-├── expenses.csv
-├── report.json
-└── README.md
-```
-
-### ▶️ How to Run
-
-1. Clone the repository:
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-2. Navigate to the project folder:
-```bash
-cd PyAnalytics
-```
-
-3. Run the application:
-```bash
-py main.py
-```
-
-### 📊 Sample JSON Report
-```json
-{
-    "Food": 350.0,
-    "Shopping": 500.0,
-    "Education": 1200.0
-}
-```
-
-### 📚 What I Learned
-- Python classes and objects.
-- Constructors and methods.
-- Modular programming and imports.
-- CSV data processing and validation.
-- Exception handling.
-- JSON report generation.
-- GitHub version control.
-
-### 👨‍💻 Internship Progress
-- Week 1: Python Expense Tracker – Completed and Approved.
-- Week 2: Classes, Modules and Clean Data – Development Completed.
-
-Developed as part of my Python internship learning journey at SkillMe.
-
-#Python #PyAnalytics #PythonInternship #LearningByDoing
+### Learning Outcomes
+Learned database integration, SQL queries, duplicate prevention, command-line interfaces and error handling in Python.

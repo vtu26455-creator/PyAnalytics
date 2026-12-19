@@ -1,92 +1,72 @@
-from tracker import Expense, ExpenseTracker
-from storage import load_expenses, save_expense, export_report
 
-tracker = ExpenseTracker()
-
-expenses = load_expenses("expenses.csv")
-
-for expense in expenses:
-    tracker.add_expense(expense)
+import argparse
+from tracker import ExpenseTracker
 
 
-def add_new_expense():
-    print("\n===== Add New Expense =====")
+def main():
+    tracker = ExpenseTracker()
 
-    date = input("Enter date (YYYY-MM-DD): ").strip()
-    category = input("Enter category: ").strip().title()
-    description = input("Enter description: ").strip()
+    parser = argparse.ArgumentParser(
+        description="PyAnalytics - Expense Tracker"
+    )
+
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True
+    )
+
+    # Import command
+    import_parser = subparsers.add_parser(
+        "import",
+        help="Import expenses from CSV"
+    )
+    import_parser.add_argument("path", help="CSV file path")
+
+    # Summary command
+    summary_parser = subparsers.add_parser(
+        "summary",
+        help="Show expense summary"
+    )
+    summary_parser.add_argument(
+        "--month",
+        help="Filter expenses by month (YYYY-MM)"
+    )
+
+    # Add command
+    add_parser = subparsers.add_parser(
+        "add",
+        help="Add a new expense"
+    )
+    add_parser.add_argument("--date", required=True)
+    add_parser.add_argument("--category", required=True)
+    add_parser.add_argument("--description", required=True)
+    add_parser.add_argument("--amount", required=True, type=float)
+
+    args = parser.parse_args()
 
     try:
-        amount = float(input("Enter amount: ").strip())
+        if args.command == "import":
+            tracker.import_csv(args.path)
 
-        if not date or not category or not description or amount <= 0:
-            print("Invalid expense details!")
-            return
+        elif args.command == "summary":
+            if args.month:
+                import re
+                if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", args.month):
+                    raise ValueError("Month must be in YYYY-MM format.")
 
-        expense = Expense(date, category, description, amount)
+            tracker.show_summary(args.month)
 
-        tracker.add_expense(expense)
-        save_expense("expenses.csv", expense)
+        elif args.command == "add":
+            tracker.add_expense(
+                args.date,
+                args.category,
+                args.description,
+                args.amount
+            )
 
-        print("Expense added successfully!")
-
-    except ValueError:
-        print("Please enter a valid amount!")
-
-
-def show_expenses():
-    print("\n===== All Expenses =====")
-    tracker.show_expenses()
-
-
-
-def search_expenses():
-    keyword = input("Enter description keyword: ").strip()
-
-    if not keyword:
-        print("Please enter a keyword!")
-        return
-
-    results = tracker.search_expenses(keyword)
-
-    if results:
-        print("\n===== Search Results =====")
-
-        for expense in results:
-            print(expense)
-
-    else:
-        print("No matching expenses found!")
+    except (ValueError, OSError) as e:
+        print(f"Error: {e}")
 
 
-def export_expense_report():
-    totals = tracker.category_totals()
-
-    export_report("report.json", totals)
-
-
-while True:
-    print("1. Show Expenses")
-    print("2. Add Expense")
-    print("3. Search Expenses")
-    print("4. Export Report")
-    print("5. Exit")
-
-    choice = input("Enter your choice: ")
-
-    if choice == "1":
-        show_expenses()
-
-    elif choice == "2":
-        add_new_expense()
-
-    elif choice == "3":
-        search_expenses()
-
-    elif choice == "4":
-        export_expense_report()
-
-
-    elif choice == "5":
-        print("Thank you for using PyAnalytics!")
-        break
+if __name__ == "__main__":
+    main()
